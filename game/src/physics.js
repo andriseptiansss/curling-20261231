@@ -40,8 +40,11 @@ export function stepStones(stones, dt, sweeping, thrown) {
     if (s.spin !== 0 && sp > 1) {
       const bite = Math.max(0.12, 1 - sp / 720);
       const curl = s.spin * 38 * bite * (swept ? 0.35 : 1);
-      s.vx += (-s.vy / sp) * curl * dt;
-      s.vy += (s.vx / sp) * curl * dt;
+      // Cache both parts first, or the vy line reads the vx we just changed
+      // and the push stops being square to the stone's direction.
+      const vx0 = s.vx, vy0 = s.vy;
+      s.vx += (-vy0 / sp) * curl * dt;
+      s.vy += (vx0 / sp) * curl * dt;
     }
 
     const drop = Math.min(sp, decel * dt);
