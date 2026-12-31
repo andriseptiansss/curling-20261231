@@ -251,6 +251,8 @@ function update(dt) {
   const wantSweep = (keys.has('KeyS') || mouseDown) && g.phase === 'sliding';
   const cpuSweeps = g.phase === 'sliding' && g.thrown && g.thrown.team === 'cpu' &&
     speedOf(g.thrown) > 120 && speedOf(g.thrown) < 330 && g.thrown.x < SHEET.houseX - 60;
+  // The ?shot=1 preset forces the brushes on; don't let that leak into real throws.
+  if (g.phase !== 'sliding') g.forceSweep = false;
   g.sweeping = !!(wantSweep && g.thrown && g.thrown.team === 'you' && g.thrown.moving) || cpuSweeps || !!g.forceSweep;
   if (g.sweeping) startSweep(); else stopSweep();
 
